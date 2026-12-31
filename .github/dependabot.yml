@@ -1,9 +1,13 @@
+# Weekly schedule and cooldown cover version updates only.
+# Security fixes skip both: Dependabot opens them as soon as an alert is raised.
 version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
@@ -24,11 +28,17 @@ updates:
       bootstrap:
         patterns:
           - "bootstrap"
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -37,3 +47,11 @@ updates:
       prefix: "chore(ci):"
     reviewers:
       - "leeadrian841"
+    groups:
+      actions:
+        patterns:
+          - "*"
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
